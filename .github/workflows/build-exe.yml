@@ -1,0 +1,31 @@
+name: Build PangYa Compass EXE
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build EXE with Icon
+        run: pyinstaller --onefile --windowed --icon=pangya_compass.ico --add-data "pangya_compass.ico;." --name PangYaCompass pangya_pc_compass.pyw
+
+      - name: Upload EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pangya-compass-windows-exe
+          path: dist/PangYaCompass.exe
